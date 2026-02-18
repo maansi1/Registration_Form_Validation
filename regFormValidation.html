@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Page</title>
+    <style>
+        body {
+            background-color: rgb(78, 53, 88);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #container {
+            background-color: rgb(101, 98, 65);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            display: inline-block;
+            margin: 20px auto;
+            color: white;
+        }
+
+        #FormContainer {
+            background-color: rgb(90, 120, 86);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            display: inline-block;
+            margin: 20px auto;
+            text-align: left;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input[type="text"], 
+        input[type="email"], 
+        input[type="password"] {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        #checkboxContainer {
+            padding: 5px;
+            display: inline-block;
+            margin: 20px auto;
+        }
+
+        #submitBtn {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        #submitBtn:hover {
+            background-color: #0056b3;
+        }
+
+        span {
+            font-size: 14px;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <div id="container">
+            <h1>Welcome to the Registration Page</h1>
+            <p>Please fill out the form below to register.</p>
+            <div id="FormContainer">
+                <h2>Registration Form</h2>
+                <form id="form">
+                    <label for="name">Name: </label>
+                    <input type="text" id="name" name="name" required>
+                    <span id="nameError"></span><br><br>
+
+                    <label for="email">Email: </label>
+                    <input type="email" id="email" name="email" required>
+                    <span id="emailError"></span><br><br>
+
+                    <label for="password">Password: </label>
+                    <input type="password" id="password" name="password" required>
+                    <span id="passwordError"></span><br><br>
+
+                    <label for="confirmPassword">Confirm Password: </label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    <span id="confirmPasswordError"></span><br><br>
+
+                    <div id="checkboxContainer">
+                        <input type="submit" id="submitBtn" value="Submit">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </center>
+
+    <script>
+        document.getElementById("form").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form submission for validation
+
+            // Fetching values from input fields
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+
+            // Fetching error span elements
+            let nameError = document.getElementById("nameError");
+            let emailError = document.getElementById("emailError");
+            let passwordError = document.getElementById("passwordError");
+            let confirmPasswordError = document.getElementById("confirmPasswordError");
+
+            // Clearing previous error messages
+            nameError.textContent = "";
+            emailError.textContent = "";
+            passwordError.textContent = "";
+            confirmPasswordError.textContent = "";
+
+            let isValid = true;
+            
+            // Name validation
+            if (name === "") {
+                nameError.textContent = "Name is required!";
+                isValid = false;
+            }
+
+            // Email validation
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === "") {
+                emailError.textContent = "Email is required!";
+                isValid = false;
+            } else if (!emailPattern.test(email)) {
+                emailError.textContent = "Enter a valid email!";
+                isValid = false;
+            }
+
+            // Password validation
+            if (password.length < 6) {
+                passwordError.textContent = "Password must be at least 6 characters!";
+                isValid = false;
+            }
+
+            // Confirm password validation
+            if (confirmPassword !== password) {
+                confirmPasswordError.textContent = "Passwords do not match!";
+                isValid = false;
+            }
+
+            // If all validations pass, show success message
+            if (isValid) {
+                alert("Form submitted successfully!");
+                document.getElementById("form").submit(); // Uncomment if you want to submit the form
+            } else {
+                alert("Please fix the errors in the form.");
+            }
+        });
+    </script>
+</body>
+</html>
